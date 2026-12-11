@@ -904,7 +904,7 @@ mod tests {
             *const c_char,
             *mut hailo_vstream_info_t,
             *mut usize,
-        ) -> hailo_status = hailo_hef_get_vstream_infos;
+        ) -> hailo_status = hailo_hef_get_all_vstream_infos;
         let _: unsafe extern "C" fn(
             hailo_hef,
             *mut hailo_network_group_info_t,
@@ -949,7 +949,7 @@ mod tests {
         let _: unsafe extern "C" fn(hailo_activated_network_group) -> hailo_status =
             hailo_deactivate_network_group;
         let _: unsafe extern "C" fn(hailo_configured_network_group) -> hailo_status =
-            hailo_release_network_group;
+            hailo_shutdown_network_group;
         let _: unsafe extern "C" fn(
             hailo_configured_network_group,
             *mut hailo_network_group_info_t,
