@@ -8,30 +8,29 @@ use std::os::raw::{c_char, c_void};
 
 use crate::enums::{
     hailo_averaging_factor_t, hailo_cpu_id_t, hailo_device_type_t, hailo_dvm_options_t,
-    hailo_fw_logger_level_t,
-    hailo_measurement_buffer_index_t, hailo_notification_id_t,
+    hailo_fw_logger_level_t, hailo_measurement_buffer_index_t, hailo_notification_id_t,
     hailo_power_measurement_types_t, hailo_reset_device_mode_t, hailo_sampling_period_t,
     hailo_sensor_types_t, hailo_stream_direction_t, hailo_watchdog_mode_t,
 };
 use crate::handles::{
-    hailo_activated_network_group, hailo_configured_network_group, hailo_device,
-    hailo_hef, hailo_input_stream, hailo_input_transform_context, hailo_input_vstream,
-    hailo_output_demuxer, hailo_output_stream, hailo_output_transform_context,
-    hailo_output_vstream, hailo_scan_devices_params_t, hailo_vdevice,
+    hailo_activated_network_group, hailo_configured_network_group, hailo_device, hailo_hef,
+    hailo_input_stream, hailo_input_transform_context, hailo_input_vstream, hailo_output_demuxer,
+    hailo_output_stream, hailo_output_transform_context, hailo_output_vstream,
+    hailo_scan_devices_params_t, hailo_vdevice,
 };
 use crate::status::hailo_status;
 use crate::types::{
     float32_t, hailo_activate_network_group_params_t, hailo_chip_temperature_info_t,
-    hailo_configure_params_t, hailo_core_information_t, hailo_demux_params_t,
-    hailo_device_id_t, hailo_device_identity_t, hailo_extended_device_information_t,
-    hailo_format_t, hailo_health_info_t, hailo_health_stats_t,
-    hailo_i2c_slave_config_t, hailo_input_vstream_params_by_name_t,
-    hailo_latency_measurement_result_t, hailo_network_group_info_t, hailo_network_info_t,
-    hailo_notification_callback, hailo_output_vstream_params_by_name_t,
-    hailo_pcie_device_info_t, hailo_performance_stats_t, hailo_power_measurement_data_t,
-    hailo_quant_info_t, hailo_stream_info_t, hailo_stream_read_async_callback_t,
-    hailo_stream_write_async_callback_t, hailo_transform_params_t, hailo_version_t,
-    hailo_vdevice_params_t, hailo_vstream_info_t, hailo_vstream_params_t,
+    hailo_configure_params_t, hailo_core_information_t, hailo_demux_params_t, hailo_device_id_t,
+    hailo_device_identity_t, hailo_extended_device_information_t, hailo_format_t,
+    hailo_health_info_t, hailo_health_stats_t, hailo_i2c_slave_config_t,
+    hailo_input_vstream_params_by_name_t, hailo_latency_measurement_result_t,
+    hailo_network_group_info_t, hailo_network_info_t, hailo_notification_callback,
+    hailo_output_vstream_params_by_name_t, hailo_pcie_device_info_t, hailo_performance_stats_t,
+    hailo_power_measurement_data_t, hailo_quant_info_t, hailo_stream_info_t,
+    hailo_stream_read_async_callback_t, hailo_stream_write_async_callback_t,
+    hailo_transform_params_t, hailo_vdevice_params_t, hailo_version_t, hailo_vstream_info_t,
+    hailo_vstream_params_t,
 };
 
 #[link(name = "hailort")]
@@ -94,10 +93,7 @@ unsafe extern "C" {
         extended_device_information: *mut hailo_extended_device_information_t,
     ) -> hailo_status;
 
-    pub fn hailo_get_device_id(
-        device: hailo_device,
-        id: *mut hailo_device_id_t,
-    ) -> hailo_status;
+    pub fn hailo_get_device_id(device: hailo_device, id: *mut hailo_device_id_t) -> hailo_status;
 
     pub fn hailo_get_driver_version(
         device: hailo_device,
@@ -112,10 +108,7 @@ unsafe extern "C" {
         interface_mask: u32,
     ) -> hailo_status;
 
-    pub fn hailo_set_throttling_state(
-        device: hailo_device,
-        should_activate: bool,
-    ) -> hailo_status;
+    pub fn hailo_set_throttling_state(device: hailo_device, should_activate: bool) -> hailo_status;
 
     pub fn hailo_get_throttling_state(device: hailo_device, is_active: *mut bool) -> hailo_status;
 
@@ -191,10 +184,7 @@ unsafe extern "C" {
         bus_index: u8,
     ) -> hailo_status;
 
-    pub fn hailo_load_and_start_sensor(
-        device: hailo_device,
-        section_index: u8,
-    ) -> hailo_status;
+    pub fn hailo_load_and_start_sensor(device: hailo_device, section_index: u8) -> hailo_status;
 
     pub fn hailo_dump_sensor_config(
         device: hailo_device,
@@ -630,11 +620,11 @@ mod tests {
         hailo_format_t, hailo_health_info_t, hailo_health_stats_t, hailo_i2c_slave_config_t,
         hailo_input_vstream_params_by_name_t, hailo_latency_measurement_result_t,
         hailo_network_group_info_t, hailo_network_info_t, hailo_notification_callback,
-        hailo_output_vstream_params_by_name_t, hailo_pcie_device_info_t,
-        hailo_performance_stats_t, hailo_power_measurement_data_t, hailo_quant_info_t,
-        hailo_stream_info_t, hailo_stream_read_async_callback_t,
-        hailo_stream_write_async_callback_t, hailo_transform_params_t, hailo_version_t,
-        hailo_vdevice_params_t, hailo_vstream_info_t, hailo_vstream_params_t,
+        hailo_output_vstream_params_by_name_t, hailo_pcie_device_info_t, hailo_performance_stats_t,
+        hailo_power_measurement_data_t, hailo_quant_info_t, hailo_stream_info_t,
+        hailo_stream_read_async_callback_t, hailo_stream_write_async_callback_t,
+        hailo_transform_params_t, hailo_vdevice_params_t, hailo_version_t, hailo_vstream_info_t,
+        hailo_vstream_params_t,
     };
     use std::os::raw::{c_char, c_void};
 
@@ -652,19 +642,15 @@ mod tests {
             *mut hailo_device_id_t,
             *mut usize,
         ) -> hailo_status = hailo_scan_devices;
-        let _: unsafe extern "C" fn(
-            *const hailo_device_id_t,
-            *mut hailo_device,
-        ) -> hailo_status = hailo_create_device_by_id;
+        let _: unsafe extern "C" fn(*const hailo_device_id_t, *mut hailo_device) -> hailo_status =
+            hailo_create_device_by_id;
         let _: unsafe extern "C" fn(
             *mut hailo_pcie_device_info_t,
             usize,
             *mut usize,
         ) -> hailo_status = hailo_scan_pcie_devices;
-        let _: unsafe extern "C" fn(
-            *const c_char,
-            *mut hailo_pcie_device_info_t,
-        ) -> hailo_status = hailo_parse_pcie_device_info;
+        let _: unsafe extern "C" fn(*const c_char, *mut hailo_pcie_device_info_t) -> hailo_status =
+            hailo_parse_pcie_device_info;
         let _: unsafe extern "C" fn(
             *mut hailo_pcie_device_info_t,
             *mut hailo_device,
@@ -678,14 +664,10 @@ mod tests {
 
     #[test]
     fn device_identification_signatures() {
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            *mut hailo_device_identity_t,
-        ) -> hailo_status = hailo_identify;
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            *mut hailo_core_information_t,
-        ) -> hailo_status = hailo_core_identify;
+        let _: unsafe extern "C" fn(hailo_device, *mut hailo_device_identity_t) -> hailo_status =
+            hailo_identify;
+        let _: unsafe extern "C" fn(hailo_device, *mut hailo_core_information_t) -> hailo_status =
+            hailo_core_identify;
         let _: unsafe extern "C" fn(
             hailo_device,
             *mut hailo_extended_device_information_t,
@@ -698,11 +680,8 @@ mod tests {
 
     #[test]
     fn firmware_and_system_control_signatures() {
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            hailo_fw_logger_level_t,
-            u32,
-        ) -> hailo_status = hailo_set_fw_logger;
+        let _: unsafe extern "C" fn(hailo_device, hailo_fw_logger_level_t, u32) -> hailo_status =
+            hailo_set_fw_logger;
         let _: unsafe extern "C" fn(hailo_device, bool) -> hailo_status =
             hailo_set_throttling_state;
         let _: unsafe extern "C" fn(hailo_device, *mut bool) -> hailo_status =
@@ -716,11 +695,8 @@ mod tests {
             u32,
             hailo_watchdog_mode_t,
         ) -> hailo_status = hailo_wd_config;
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            hailo_cpu_id_t,
-            *mut u32,
-        ) -> hailo_status = hailo_get_previous_system_state;
+        let _: unsafe extern "C" fn(hailo_device, hailo_cpu_id_t, *mut u32) -> hailo_status =
+            hailo_get_previous_system_state;
         let _: unsafe extern "C" fn(hailo_device, bool) -> hailo_status = hailo_set_pause_frames;
     }
 
@@ -750,22 +726,16 @@ mod tests {
             hailo_notification_id_t,
             *mut c_void,
         ) -> hailo_status = hailo_set_notification_callback;
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            hailo_notification_id_t,
-        ) -> hailo_status = hailo_remove_notification_callback;
+        let _: unsafe extern "C" fn(hailo_device, hailo_notification_id_t) -> hailo_status =
+            hailo_remove_notification_callback;
     }
 
     #[test]
     fn sensor_management_signatures() {
         let _: unsafe extern "C" fn(hailo_device, u8) -> hailo_status = hailo_reset_sensor;
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            hailo_sensor_types_t,
-            u8,
-        ) -> hailo_status = hailo_set_sensor_i2c_bus_index;
-        let _: unsafe extern "C" fn(hailo_device, u8) -> hailo_status =
-            hailo_load_and_start_sensor;
+        let _: unsafe extern "C" fn(hailo_device, hailo_sensor_types_t, u8) -> hailo_status =
+            hailo_set_sensor_i2c_bus_index;
+        let _: unsafe extern "C" fn(hailo_device, u8) -> hailo_status = hailo_load_and_start_sensor;
         let _: unsafe extern "C" fn(hailo_device, u8, *const c_char) -> hailo_status =
             hailo_dump_sensor_config;
         let _: unsafe extern "C" fn(
@@ -844,18 +814,12 @@ mod tests {
 
     #[test]
     fn health_monitoring_signatures() {
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            *mut hailo_health_info_t,
-        ) -> hailo_status = hailo_get_health_information;
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            *mut hailo_performance_stats_t,
-        ) -> hailo_status = hailo_get_performance_stats;
-        let _: unsafe extern "C" fn(
-            hailo_device,
-            *mut hailo_health_stats_t,
-        ) -> hailo_status = hailo_get_health_stats;
+        let _: unsafe extern "C" fn(hailo_device, *mut hailo_health_info_t) -> hailo_status =
+            hailo_get_health_information;
+        let _: unsafe extern "C" fn(hailo_device, *mut hailo_performance_stats_t) -> hailo_status =
+            hailo_get_performance_stats;
+        let _: unsafe extern "C" fn(hailo_device, *mut hailo_health_stats_t) -> hailo_status =
+            hailo_get_health_stats;
     }
 
     #[test]
@@ -873,11 +837,8 @@ mod tests {
             *mut hailo_configured_network_group,
             *mut usize,
         ) -> hailo_status = hailo_configure_vdevice;
-        let _: unsafe extern "C" fn(
-            hailo_vdevice,
-            *mut hailo_device,
-            *mut usize,
-        ) -> hailo_status = hailo_get_physical_devices;
+        let _: unsafe extern "C" fn(hailo_vdevice, *mut hailo_device, *mut usize) -> hailo_status =
+            hailo_get_physical_devices;
         let _: unsafe extern "C" fn(
             hailo_vdevice,
             *mut hailo_device_id_t,
@@ -974,14 +935,10 @@ mod tests {
             hailo_input_stream_write;
         let _: unsafe extern "C" fn(hailo_output_stream, *mut c_void, usize) -> hailo_status =
             hailo_output_stream_read;
-        let _: unsafe extern "C" fn(
-            hailo_input_stream,
-            *mut hailo_stream_info_t,
-        ) -> hailo_status = hailo_stream_get_info;
-        let _: unsafe extern "C" fn(
-            hailo_output_stream,
-            *mut hailo_stream_info_t,
-        ) -> hailo_status = hailo_output_stream_get_info;
+        let _: unsafe extern "C" fn(hailo_input_stream, *mut hailo_stream_info_t) -> hailo_status =
+            hailo_stream_get_info;
+        let _: unsafe extern "C" fn(hailo_output_stream, *mut hailo_stream_info_t) -> hailo_status =
+            hailo_output_stream_get_info;
     }
 
     #[test]

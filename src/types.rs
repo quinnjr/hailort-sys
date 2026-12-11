@@ -3,16 +3,15 @@
 //! These mirror the C struct and typedef declarations in `<hailo/hailort.h>`.
 //! Unions require `unsafe` to read; see the individual field docs.
 
-use std::os::raw::{c_char, c_float, c_double, c_int, c_uchar, c_void};
+use std::os::raw::{c_char, c_double, c_float, c_int, c_uchar, c_void};
 
 use crate::constants::{
     HAILO_ETH_MAC_LENGTH, HAILO_MAX_BOARD_NAME_LENGTH, HAILO_MAX_DEVICE_ID_LENGTH,
-    HAILO_MAX_NETWORK_GROUP_NAME_SIZE, HAILO_MAX_NETWORK_NAME_SIZE,
-    HAILO_MAX_NETWORKS_IN_NETWORK_GROUP, HAILO_MAX_NETWORK_GROUPS, HAILO_MAX_PART_NUMBER_LENGTH,
+    HAILO_MAX_NETWORK_GROUP_NAME_SIZE, HAILO_MAX_NETWORK_GROUPS, HAILO_MAX_NETWORK_NAME_SIZE,
+    HAILO_MAX_NETWORKS_IN_NETWORK_GROUP, HAILO_MAX_PART_NUMBER_LENGTH,
     HAILO_MAX_PRODUCT_NAME_LENGTH, HAILO_MAX_SERIAL_NUMBER_LENGTH, HAILO_MAX_STREAM_NAME_SIZE,
-    HAILO_MAX_STREAMS_COUNT, HAILO_MAX_TEMPERATURE_THROTTLING_LEVELS_NUMBER,
-    HAILO_SOC_ID_LENGTH, HAILO_SOC_PM_VALUES_BYTES_LENGTH,
-    HAILO_UNIT_LEVEL_TRACKING_BYTES_LENGTH, MAX_NUMBER_OF_PLANES,
+    HAILO_MAX_STREAMS_COUNT, HAILO_MAX_TEMPERATURE_THROTTLING_LEVELS_NUMBER, HAILO_SOC_ID_LENGTH,
+    HAILO_SOC_PM_VALUES_BYTES_LENGTH, HAILO_UNIT_LEVEL_TRACKING_BYTES_LENGTH, MAX_NUMBER_OF_PLANES,
 };
 use crate::enums::{
     hailo_buffer_flags_t, hailo_device_architecture_t, hailo_device_boot_source_t,
@@ -896,7 +895,10 @@ mod tests {
         assert_eq!(offset_of!(hailo_device_identity_t, board_name), 21);
         assert_eq!(offset_of!(hailo_device_identity_t, is_release), 53);
         assert_eq!(offset_of!(hailo_device_identity_t, device_architecture), 56);
-        assert_eq!(offset_of!(hailo_device_identity_t, serial_number_length), 60);
+        assert_eq!(
+            offset_of!(hailo_device_identity_t, serial_number_length),
+            60
+        );
         assert_eq!(offset_of!(hailo_device_identity_t, serial_number), 61);
         assert_eq!(offset_of!(hailo_device_identity_t, part_number_length), 77);
         assert_eq!(offset_of!(hailo_device_identity_t, part_number), 78);
@@ -961,10 +963,7 @@ mod tests {
             49
         );
         assert_eq!(
-            offset_of!(
-                hailo_extended_device_information_t,
-                unit_level_tracking_id
-            ),
+            offset_of!(hailo_extended_device_information_t, unit_level_tracking_id),
             55
         );
         assert_eq!(
@@ -1004,10 +1003,7 @@ mod tests {
         assert_eq!(align_of::<hailo_vdevice_params_t>(), 8);
         assert_eq!(offset_of!(hailo_vdevice_params_t, device_count), 0);
         assert_eq!(offset_of!(hailo_vdevice_params_t, device_ids), 8);
-        assert_eq!(
-            offset_of!(hailo_vdevice_params_t, scheduling_algorithm),
-            16
-        );
+        assert_eq!(offset_of!(hailo_vdevice_params_t, scheduling_algorithm), 16);
         assert_eq!(offset_of!(hailo_vdevice_params_t, group_id), 24);
         assert_eq!(
             offset_of!(hailo_vdevice_params_t, multi_process_service),
@@ -1305,7 +1301,10 @@ mod tests {
         assert_eq!(offset_of!(hailo_detection_with_byte_mask_t, class_id), 20);
         assert_eq!(offset_of!(hailo_detection_with_byte_mask_t, mask_size), 24);
         assert_eq!(offset_of!(hailo_detection_with_byte_mask_t, mask), 32);
-        assert_eq!(offset_of!(hailo_detection_with_byte_mask_t, mask_offset), 40);
+        assert_eq!(
+            offset_of!(hailo_detection_with_byte_mask_t, mask_offset),
+            40
+        );
     }
 
     // --- Async completion info -----------------------------------------------
@@ -1315,10 +1314,7 @@ mod tests {
     fn hailo_stream_write_async_completion_info_t_layout() {
         // status(4) [pad 4] buffer_addr(ptr=8) buffer_size(8) opaque(ptr=8) = 32
         assert_eq!(size_of::<hailo_stream_write_async_completion_info_t>(), 32);
-        assert_eq!(
-            align_of::<hailo_stream_write_async_completion_info_t>(),
-            8
-        );
+        assert_eq!(align_of::<hailo_stream_write_async_completion_info_t>(), 8);
         assert_eq!(
             offset_of!(hailo_stream_write_async_completion_info_t, status),
             0
@@ -1364,14 +1360,8 @@ mod tests {
 
     #[test]
     fn notification_message_struct_sizes() {
-        assert_eq!(
-            size_of::<hailo_rx_error_notification_message_t>(),
-            12
-        );
-        assert_eq!(
-            size_of::<hailo_debug_notification_message_t>(),
-            20
-        );
+        assert_eq!(size_of::<hailo_rx_error_notification_message_t>(), 12);
+        assert_eq!(size_of::<hailo_debug_notification_message_t>(), 20);
         assert_eq!(
             size_of::<hailo_health_monitor_dataflow_shutdown_notification_message_t>(),
             8
@@ -1412,10 +1402,7 @@ mod tests {
             size_of::<hailo_context_switch_run_time_error_message_t>(),
             12
         );
-        assert_eq!(
-            size_of::<hailo_throttling_state_change_message_t>(),
-            2
-        );
+        assert_eq!(size_of::<hailo_throttling_state_change_message_t>(), 2);
     }
 
     #[test]
@@ -1499,10 +1486,7 @@ mod tests {
     fn hailo_power_measurement_data_t_layout() {
         assert_eq!(size_of::<hailo_power_measurement_data_t>(), 20);
         assert_eq!(align_of::<hailo_power_measurement_data_t>(), 4);
-        assert_eq!(
-            offset_of!(hailo_power_measurement_data_t, average_value),
-            0
-        );
+        assert_eq!(offset_of!(hailo_power_measurement_data_t, average_value), 0);
         assert_eq!(
             offset_of!(
                 hailo_power_measurement_data_t,
@@ -1543,10 +1527,7 @@ mod tests {
             0
         );
         assert_eq!(
-            offset_of!(
-                hailo_throttling_level_t,
-                hysteresis_temperature_threshold
-            ),
+            offset_of!(hailo_throttling_level_t, hysteresis_temperature_threshold),
             4
         );
         assert_eq!(
@@ -1569,10 +1550,7 @@ mod tests {
             offset_of!(hailo_health_info_t, overcurrent_protection_active),
             0
         );
-        assert_eq!(
-            offset_of!(hailo_health_info_t, current_overcurrent_zone),
-            1
-        );
+        assert_eq!(offset_of!(hailo_health_info_t, current_overcurrent_zone), 1);
         assert_eq!(
             offset_of!(hailo_health_info_t, red_overcurrent_threshold),
             4
@@ -1590,10 +1568,7 @@ mod tests {
             10
         );
         assert_eq!(
-            offset_of!(
-                hailo_health_info_t,
-                current_temperature_throttling_level
-            ),
+            offset_of!(hailo_health_info_t, current_temperature_throttling_level),
             11
         );
         assert_eq!(
@@ -1670,18 +1645,9 @@ mod tests {
         // stream_params_by_name(40×144=5760, align 4 at 152) → end 5912
         // network_params_by_name_count(usize=8 at 5912) → end 5920
         // network_params_by_name(8×260=2080, align 2 at 5920) → end 8000
-        assert_eq!(
-            size_of::<hailo_configure_network_group_params_t>(),
-            8000
-        );
-        assert_eq!(
-            align_of::<hailo_configure_network_group_params_t>(),
-            8
-        );
-        assert_eq!(
-            offset_of!(hailo_configure_network_group_params_t, name),
-            0
-        );
+        assert_eq!(size_of::<hailo_configure_network_group_params_t>(), 8000);
+        assert_eq!(align_of::<hailo_configure_network_group_params_t>(), 8);
+        assert_eq!(offset_of!(hailo_configure_network_group_params_t, name), 0);
         assert_eq!(
             offset_of!(hailo_configure_network_group_params_t, batch_size),
             128
