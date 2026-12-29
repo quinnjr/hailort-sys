@@ -132,7 +132,8 @@ mod tests {
         assert_eq!(HAILO_SCHEDULER_PRIORITY_MIN, 0);
         assert_eq!(HAILO_SCHEDULER_PRIORITY_NORMAL, 16);
         assert_eq!(HAILO_SCHEDULER_PRIORITY_MAX, 31);
-        assert!(HAILO_SCHEDULER_PRIORITY_MIN <= HAILO_SCHEDULER_PRIORITY_NORMAL);
-        assert!(HAILO_SCHEDULER_PRIORITY_NORMAL <= HAILO_SCHEDULER_PRIORITY_MAX);
+        // MIN is 0 in an unsigned type, so MIN <= NORMAL always holds; check
+        // the upper bound at compile time.
+        const { assert!(HAILO_SCHEDULER_PRIORITY_NORMAL <= HAILO_SCHEDULER_PRIORITY_MAX) };
     }
 }

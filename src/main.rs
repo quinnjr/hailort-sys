@@ -20,7 +20,10 @@ fn main() {
     } else {
         let msg = unsafe { hailort_sys::hailo_get_status_message(status) };
         let msg = unsafe { std::ffi::CStr::from_ptr(msg) };
-        eprintln!("hailo_get_library_version failed: {}", msg.to_string_lossy());
+        eprintln!(
+            "hailo_get_library_version failed: {}",
+            msg.to_string_lossy()
+        );
         std::process::exit(1);
     }
 }
